@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AZ TV — ERP Target Operating Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0C2340;--blue:#1558B0;--blue2:#1E72D4;--bl:#EEF5FD;--blb:#C2D8F5;
+  --green:#0F7A4A;--gl:#EAF5F0;--gb:#A8DFC4;
+  --red:#B02020;--rl:#FAEEEE;--rb:#F0BABA;
+  --gold:#8A6000;--gdl:#FDF5E0;--gdb:#F0D888;
+  --ora:#8A4800;--orl:#FDF0E4;--orb:#F0C890;
+  --gray:#5A6878;--grayl:#F4F6F8;--grayb:#D8E0E8;
+  --pur:#5030A0;--purl:#F0EEFF;--purb:#C8B8F0;
+  --border:#D8E2EC;--border2:#C0CEDC;
+  --text:#0C2340;--text2:#3A5068;--text3:#7A8FA0;
+  --bg:#EEF2F7;--surface:#FFFFFF;--surf2:#F6F9FC;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --r:8px;--rl2:12px;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
+.topnav{background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:.875rem 2rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(12,35,64,.3)}
+.brand{display:flex;align-items:center;gap:11px}
+.bmark{width:36px;height:36px;background:var(--blue2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.bname{color:#fff;font-size:15px;font-weight:600}
+.bsub{color:rgba(255,255,255,.45);font-size:11px}
+.ntabs{display:flex;gap:3px;background:rgba(255,255,255,.1);border-radius:9px;padding:3px}
+.ntab{padding:.4rem 1.1rem;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;color:rgba(255,255,255,.6);border:none;background:none;font-family:var(--font);transition:all .18s;display:flex;align-items:center;gap:6px}
+.ntab:hover{color:rgba(255,255,255,.9)}
+.ntab.active{background:var(--blue2);color:#fff}
+.ntab i{font-size:14px}
+.page{display:none}
+.page.active{display:block;animation:fu .25s ease}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:1320px;margin:0 auto;padding:1.75rem 2rem}
+.ph{margin-bottom:1.5rem}
+.ph h1{font-size:19px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:9px;margin-bottom:.3rem}
+.ph h1 i{color:var(--blue2);font-size:21px}
+.ph p{font-size:13px;color:var(--text3);line-height:1.6;max-width:700px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl2);box-shadow:0 1px 3px rgba(12,35,64,.07)}
+.card-hd{display:flex;align-items:center;justify-content:space-between;padding:.875rem 1.25rem;border-bottom:1px solid var(--border)}
+.ctitle{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);display:flex;align-items:center;gap:7px}
+.ctitle i{color:var(--blue2);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.35rem .8rem;border-radius:6px;border:1px solid var(--border2);background:none;cursor:pointer;font-size:12px;color:var(--text2);font-family:var(--font)}
+.btn:hover{background:var(--surf2)}
+.hint{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--blue);background:var(--bl);border:1px solid var(--blb);border-radius:6px;padding:.35rem .75rem;margin-bottom:.875rem}
+.bc{display:flex;align-items:center;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.bc-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);cursor:pointer;padding:.3rem .6rem;border-radius:6px;transition:all .15s;font-weight:500}
+.bc-item:hover{background:var(--bl);color:var(--navy)}
+.bc-item.active{color:var(--navy);cursor:default}
+.bc-item.active:hover{background:none}
+.bc-item i{font-size:14px}
+.bc-sep{color:var(--border2);font-size:12px}
+.pnl-table{width:100%;border-collapse:collapse}
+.pnl-table th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);padding:.65rem 1rem;background:var(--surf2);border-bottom:2px solid var(--border);text-align:right;white-space:nowrap}
+.pnl-table th:first-child{text-align:left}
+.pnl-row{transition:background .12s}
+.pnl-row td{padding:.7rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.pnl-row.clickable{cursor:pointer}
+.pnl-row.clickable:hover td{background:#EEF6FF}
+.pnl-row.clickable.sel td{background:#DBEAFE}
+.pnl-row.total td{background:var(--surf2);font-weight:700;border-top:2px solid var(--border2);color:var(--navy)}
+.pnl-row.subtotal td{background:#F8FAFC;font-weight:600;color:var(--text2)}
+.cost-label{display:flex;align-items:center;gap:10px}
+.cost-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.cost-name{font-weight:600;font-size:14px;color:var(--navy)}
+.cost-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.item-label{display:flex;align-items:center;gap:9px}
+.item-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.item-name{font-weight:600;font-size:13px}
+.item-sub{font-size:11px;color:var(--text3)}
+.ep-label{display:flex;align-items:center;gap:8px}
+.ep-badge{padding:.2rem .6rem;border-radius:12px;font-size:11px;font-weight:600;background:var(--bl);color:var(--navy);border:1px solid var(--blb)}
+.cc4-badge{padding:.2rem .6rem;border-radius:5px;font-size:10px;font-weight:600;background:var(--orl);color:var(--ora);border:1px solid var(--orb);white-space:nowrap}
+.num{font-family:var(--mono);font-size:13px;font-weight:500;text-align:right;color:var(--navy)}
+.num-muted{font-family:var(--mono);font-size:12px;color:var(--text3);text-align:right}
+.vpos{color:var(--red);font-weight:700;font-size:12px;font-family:var(--mono);text-align:right}
+.vneg{color:var(--green);font-weight:700;font-size:12px;font-family:var(--mono);text-align:right}
+.bar-cell{display:flex;align-items:center;gap:8px}
+.bar-wrap{flex:1;height:6px;border-radius:3px;background:var(--border);overflow:hidden;min-width:80px}
+.bar-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.bar-pct{font-size:11px;font-weight:600;color:var(--text3);min-width:42px;text-align:right;font-family:var(--mono)}
+.ic-sal{background:#FDF5E0;color:#8A6000}
+.ic-lic{background:#EEF5FD;color:#1558B0}
+.ic-bro{background:#EAF5F0;color:#0F7A4A}
+.ic-nws{background:#FAEEEE;color:#B02020}
+.ic-utl{background:#FDF0E4;color:#8A4800}
+.ic-sec{background:#F4F6F8;color:#5A6878}
+.ic-bnk{background:#F0EEFF;color:#5030A0}
+.bar-sal{background:#E8B84B}
+.bar-lic{background:#1E72D4}
+.bar-bro{background:#26C07A}
+.bar-nws{background:#E05050}
+.bar-utl{background:#E89030}
+.bar-sec{background:#8090A0}
+.bar-bnk{background:#8070C8}
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl2);padding:1rem;box-shadow:0 1px 3px rgba(12,35,64,.05)}
+.sum-val{font-size:22px;font-weight:700;color:var(--navy);font-family:var(--mono);line-height:1;margin-bottom:3px}
+.sum-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);font-weight:600}
+.sum-sub{font-size:11px;color:var(--text2);margin-top:3px}
+.alloc-tag{display:inline-flex;align-items:center;gap:5px;padding:.25rem .6rem;border-radius:5px;font-size:11px;font-weight:500;border:1px solid}
+.at-off{background:var(--gdl);color:var(--gold);border-color:var(--gdb)}
+.at-pct{background:var(--bl);color:var(--navy);border-color:var(--blb)}
+.at-ch1{background:var(--rl);color:var(--red);border-color:var(--rb)}
+.at-co{background:var(--grayl);color:var(--gray);border-color:var(--grayb)}
+.gl-num{font-family:var(--mono);font-size:11px;font-weight:600;background:#F0F4FF;color:#2040A0;padding:.15rem .45rem;border-radius:4px;border:1px solid #C8D8F8;white-space:nowrap}
+/* Annex 2 */
+.rt{width:100%;border-collapse:collapse}
+.rt th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);padding:.6rem .9rem;background:var(--surf2);border-bottom:2px solid var(--border);text-align:right;white-space:nowrap}
+.rt th:first-child{text-align:left}
+.rt td{padding:.6rem .9rem;font-size:13px;border-bottom:1px solid var(--border);text-align:right;vertical-align:middle}
+.rt td:first-child{text-align:left}
+.rt tr.cr{cursor:pointer;transition:background .12s}
+.rt tr.cr:hover td{background:#EEF6FF}
+.rt tr.cr.sel td{background:#DBEAFE}
+.rt tr.totr td{background:var(--surf2);font-weight:700;border-top:2px solid var(--border2);color:var(--navy)}
+.act{font-weight:600;color:var(--navy);font-family:var(--mono);font-size:12px}
+.bud{color:var(--text3);font-family:var(--mono);font-size:12px}
+.vp2{color:var(--red);font-weight:700;font-size:12px}
+.vn2{color:var(--green);font-weight:700;font-size:12px}
+.ratw{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.ratb{height:5px;border-radius:3px;background:var(--border);width:55px;overflow:hidden}
+.ratf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.ratv{font-size:12px;color:var(--blue2);font-family:var(--mono);font-weight:600;min-width:22px}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:1rem;border-radius:var(--r);overflow:hidden}
+.cc2x{background:var(--surf2);padding:.75rem;text-align:center}
+.cll{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;font-weight:600;line-height:1.4}
+.cvv{font-size:16px;font-weight:700;font-family:var(--mono)}
+.cpos{color:var(--green)}.cneg{color:var(--red)}
+.gl-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+.gls{background:var(--green)}.glr{background:var(--blue2)}.glsv{background:var(--gold)}.gld{background:var(--red)}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.25rem}
+.kcard{background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:.875rem}
+.kval{font-size:20px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:3px;font-family:var(--mono)}
+.klbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);font-weight:600}
+.ksub{font-size:11px;color:var(--text2);margin-top:3px}
+.tw2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;align-items:start}
+.pd2{display:none;animation:fu .2s ease;margin-bottom:1.25rem}
+.pd2.open{display:block}
+.ph-empty{padding:2.5rem 1.5rem;text-align:center;color:var(--text3)}
+.ph-empty i{font-size:28px;display:block;margin-bottom:.5rem;color:var(--border2)}
+.ph-empty p{font-size:13px}
+.slbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);margin-bottom:.625rem;display:flex;align-items:center;gap:6px}
+.slbl i{color:var(--blue2);font-size:13px}
+.note-strip{background:var(--gdl);border:1px solid var(--gdb);border-radius:var(--r);padding:.5rem .875rem;font-size:11px;color:var(--gold);display:flex;align-items:center;gap:7px;margin-bottom:1rem}
+/* COA */
+.coa-table{width:100%;border-collapse:collapse}
+.coa-table thead th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);padding:.65rem 1rem;background:var(--surf2);border-bottom:2px solid var(--border);text-align:right}
+.coa-table thead th:nth-child(2){text-align:left}
+.coa-row{transition:background .12s}
+.coa-row td{padding:.55rem 1rem;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.coa-row.group0>td{background:#F0F4F8;font-weight:700;color:var(--navy);font-size:14px}
+.coa-row.group1>td{background:#F6F9FC;font-weight:600;color:var(--navy2)}
+.coa-row.group2>td{background:#FAFCFF;font-weight:600;color:var(--text2)}
+.coa-row.leaf>td{background:#FFFFFF;color:var(--text2);font-size:12px}
+.coa-row.hidden-row{display:none}
+.coa-toggle{cursor:pointer;transition:transform .2s;display:inline-block;color:var(--text3);font-size:13px;margin-right:4px}
+.coa-toggle.open{transform:rotate(90deg)}
+.coa-indent0{padding-left:8px}
+.coa-indent1{padding-left:28px}
+.coa-indent2{padding-left:52px}
+.coa-indent3{padding-left:76px}
+.coa-code{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--navy2);background:#EEF4FF;padding:.15rem .45rem;border-radius:4px;border:1px solid #C8D8F8;white-space:nowrap}
+.coa-type{font-size:10px;font-weight:600;padding:.2rem .55rem;border-radius:12px;border:1px solid}
+.type-active{background:var(--gl);color:var(--green);border-color:var(--gb)}
+.type-passive{background:var(--rl);color:var(--red);border-color:var(--rb)}
+.type-ap{background:var(--bl);color:var(--navy);border-color:var(--blb)}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">
+    <div class="bmark">AZ</div>
+    <div><div class="bname">AZ TV — ERP Target Operating Model</div><div class="bsub">Finance, Cost Controlling & Management Analytics · Demo</div></div>
+  </div>
+  <div class="ntabs">
+    <button class="ntab active" onclick="sp('a1')" id="t-a1"><i class="ti ti-chart-treemap"></i>Annex 1 — Cost Structure</button>
+    <button class="ntab" onclick="sp('a2')" id="t-a2"><i class="ti ti-chart-bar"></i>Annex 2 — Management Reports</button>
+    <button class="ntab" onclick="sp('a3')" id="t-a3"><i class="ti ti-list-tree"></i>Chart of Accounts</button>
+  </div>
+</nav>
+
+<!-- ANNEX 1 -->
+<div class="page active" id="page-a1">
+<div class="wrap">
+  <div class="ph">
+    <h1><i class="ti ti-chart-treemap"></i>Cost Structure — P&L Drill-Down</h1>
+    <p>Click any cost category to drill into channel breakdown. Click a channel to see programme detail. Click a programme to see episode-level costs with CC4 department breakdown.</p>
+  </div>
+  <div class="note-strip" style="justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:7px"><i class="ti ti-link"></i>Figures are consistent across all views. All amounts in AZN '000.</div><div style="display:flex;align-items:center;gap:6px"><i class="ti ti-calendar" style="font-size:13px"></i><span class="period-label" style="font-weight:700;font-size:11px">April 2026</span><span style="color:#C8952A;opacity:.4;margin:0 2px">|</span><button id="btn-month" onclick="setPeriod('month')" style="display:inline-flex;align-items:center;gap:5px;padding:.25rem .7rem;border-radius:6px;border:1.5px solid #C8952A;background:#FDF5E0;cursor:pointer;font-size:11px;font-weight:700;color:#8A6000;font-family:var(--font);transition:all .15s"><i class="ti ti-calendar" style="font-size:12px"></i>Apr 2026</button><button id="btn-ytd" onclick="setPeriod('ytd')" style="display:inline-flex;align-items:center;gap:5px;padding:.25rem .7rem;border-radius:6px;border:1.5px solid #C8952A;background:none;cursor:pointer;font-size:11px;font-weight:700;color:#8A6000;opacity:.55;font-family:var(--font);transition:all .15s"><i class="ti ti-calendar-stats" style="font-size:12px"></i>YTD</button></div></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:.875rem">
+    <div class="bc" id="a1-bc" style="margin-bottom:0;flex:1"></div>
+    <button class="btn" id="a1-back-btn" onclick="goBack()" style="display:none;gap:6px;padding:.4rem .9rem;font-weight:500;border-color:var(--border2)"><i class="ti ti-arrow-left"></i>Back</button>
+  </div>
+  <div class="sum-grid" id="a1-sum"></div>
+  <div class="card">
+    <div class="card-hd">
+      <div class="ctitle" id="a1-table-title"><i class="ti ti-table"></i>Total cost by category — AZ TV Group</div>
+      <span style="font-size:11px;color:var(--text3)" id="a1-table-sub">AZN '000 · Full year · Illustrative</span>
+    </div>
+    <div style="padding:.75rem 1.25rem .25rem"><div class="hint" id="a1-hint"><i class="ti ti-hand-click"></i>Click a cost category to see channel breakdown</div></div>
+    <table class="pnl-table" id="a1-table"></table>
+  </div>
+</div>
+</div>
+
+<!-- ANNEX 2 -->
+<div class="page" id="page-a2">
+<div class="wrap">
+  <div class="ph">
+    <h1><i class="ti ti-chart-dots"></i>Management Reporting — Actual vs Budget</h1>
+    <p>Three-level drill-down: entity → channel → programme. Figures are consistent with Annex 1 (total cost = 26,520 K AZN).</p>
+  </div>
+  <div class="note-strip"><i class="ti ti-link"></i>Same figures as Annex 1. Total entity cost 26,520 K AZN = sum of all channels and overhead.</div>
+  <div class="tw2">
+    <div class="card">
+      <div class="card-hd">
+        <div class="ctitle"><i class="ti ti-building"></i>Report of entity</div>
+        <span style="font-size:11px;color:var(--text3)">AZ TV · All units · April 2026 · AZN '000</span>
+      </div>
+      <div style="padding:0">
+        <div style="padding:.75rem 1.25rem .25rem"><div class="hint"><i class="ti ti-hand-click"></i>Click AZ TV, Mədəniyyət TV, or İdman TV</div></div>
+        <table class="rt" id="et"></table>
+        <div style="padding:.875rem 1.25rem;border-top:1px solid var(--border)">
+          <div class="slbl"><i class="ti ti-wallet"></i>Cash position — 31 March 2026</div>
+          <div class="cg">
+            <div class="cc2x"><div class="cll">Cash at bank (before payables)</div><div class="cvv cpos">5,000 K</div></div>
+            <div class="cc2x"><div class="cll">XYZ Projects payables</div><div class="cvv cneg">(2,000 K)</div></div>
+            <div class="cc2x"><div class="cll">Other payables</div><div class="cvv cneg">(500 K)</div></div>
+            <div class="cc2x"><div class="cll">Cash at bank (after payables)</div><div class="cvv cpos">2,500 K</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">
+        <div class="ctitle"><i class="ti ti-device-tv"></i><span id="ch-title">Report of channel</span></div>
+        <span style="font-size:11px;color:var(--text3)" id="ch-sub">Select a channel</span>
+      </div>
+      <div style="padding:0">
+        <div class="ph-empty" id="ch-ph"><i class="ti ti-arrow-left"></i><p>Select a channel from the entity report</p></div>
+        <div id="ch-ct" style="display:none">
+          <div style="padding:.75rem 1.25rem .25rem"><div class="hint"><i class="ti ti-hand-click"></i>Click a programme to see cost breakdown</div></div>
+          <table class="rt" id="cht"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pd2" id="pdd">
+    <div class="card">
+      <div class="card-hd">
+        <div class="ctitle"><i class="ti ti-player-play"></i><span id="pt">Programme report</span></div>
+        <button class="btn" onclick="closePD()"><i class="ti ti-x"></i>Close</button>
+      </div>
+      <div style="padding:1.25rem">
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem">
+          <div>
+            <div class="slbl"><i class="ti ti-receipt"></i>Cost breakdown by GL account · AZN '000</div>
+            <table class="rt" id="pct"></table>
+          </div>
+          <div>
+            <div class="slbl"><i class="ti ti-chart-pie"></i>Key performance indicators</div>
+            <div class="kgrid" id="pkpi"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ANNEX 3: CHART OF ACCOUNTS -->
+<div class="page" id="page-a3">
+<div class="wrap">
+  <div class="ph">
+    <h1><i class="ti ti-list-tree"></i>Chart of Accounts</h1>
+    <p>Account structure per Azerbaijan National Accounting Standards (NAS). Used across all reports and cost centre allocations.</p>
+  </div>
+  <div class="card">
+    <div class="card-hd">
+      <div class="ctitle"><i class="ti ti-list-tree"></i>Chart of Account</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn" onclick="expandAll()"><i class="ti ti-plus"></i>Expand all</button>
+        <button class="btn" onclick="collapseAll()"><i class="ti ti-minus"></i>Collapse all</button>
+      </div>
+    </div>
+    <table class="coa-table" id="coa-table">
+      <thead><tr>
+        <th style="width:50px">Code</th>
+        <th style="text-align:left">Account name</th>
+        <th style="width:120px">Type</th>
+        <th style="width:80px">GL group</th>
+      </tr></thead>
+      <tbody id="coa-body"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<script>
+/* ============================================================
+   MASTER DATA — April 2026 (monthly) + YTD Jan–Apr 2026
+   YTD = monthly × ~3.8 with slight variation per category
+   ============================================================ */
+
+const GL = {
+  salary:    {num:'701.02', name:'Salary — production staff'},
+  sspf:      {num:'701.08', name:'Employer social contributions (SSPF)'},
+  license:   {num:'701.03', name:'Licences and content rights'},
+  broadcast: {num:'701.04', name:'Broadcast and transmission expenses'},
+  news:      {num:'701.05', name:'News agency costs'},
+  service:   {num:'701.06', name:'Production and technical services'},
+  utility:   {num:'722.01', name:'Utility costs'},
+  security:  {num:'722.02', name:'Security services'},
+  bank:      {num:'751.01', name:'Bank service charges'},
+  rent:      {num:'722.03', name:'Lease and rental expenses'},
+  deprec:    {num:'722.04', name:'Depreciation'},
+};
+
+/* Active period: 'month' or 'ytd' */
+let PERIOD = 'month';
+
+/* ── PROGRAMME cost breakdown — both periods ── */
+const PROG_COSTS = {
+  xeber:  {n:'AZTV Xəbər',  r:{month:9.2, ytd:9.0}, b_total:{month:1200, ytd:4680},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:700, b:900},  ytd:{a:2660,b:3510}},
+      {l:'Licences',    g:'glr', gn:GL.license.num,   month:{a:110, b:100},  ytd:{a:420, b:390}},
+      {l:'Broadcast',   g:'glsv',gn:GL.broadcast.num, month:{a:80,  b:80},   ytd:{a:300, b:312}},
+      {l:'Services',    g:'glsv',gn:GL.service.num,   month:{a:80,  b:70},   ytd:{a:310, b:273}},
+      {l:'Rent',        g:'glr', gn:GL.rent.num,      month:{a:50,  b:100},  ytd:{a:200, b:390}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:120, b:50},   ytd:{a:456, b:195}},
+    ]},
+  busehr: {n:'Bu Şəhər',    r:{month:0.5, ytd:0.6}, b_total:{month:250, ytd:975},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:160, b:130},  ytd:{a:608, b:507}},
+      {l:'Licences',    g:'glr', gn:GL.license.num,   month:{a:40,  b:35},   ytd:{a:152, b:137}},
+      {l:'Broadcast',   g:'glsv',gn:GL.broadcast.num, month:{a:35,  b:30},   ytd:{a:133, b:117}},
+      {l:'Services',    g:'glsv',gn:GL.service.num,   month:{a:45,  b:25},   ytd:{a:171, b:98}},
+      {l:'Rent',        g:'glr', gn:GL.rent.num,      month:{a:35,  b:40},   ytd:{a:133, b:156}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:35,  b:30},   ytd:{a:133, b:117}},
+    ]},
+  hedef:  {n:'Hədəf',       r:{month:5.7, ytd:5.5}, b_total:{month:500, ytd:1950},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:310, b:260},  ytd:{a:1178,b:1014}},
+      {l:'Licences',    g:'glr', gn:GL.license.num,   month:{a:70,  b:65},   ytd:{a:266, b:254}},
+      {l:'Broadcast',   g:'glsv',gn:GL.broadcast.num, month:{a:60,  b:55},   ytd:{a:228, b:215}},
+      {l:'Services',    g:'glsv',gn:GL.service.num,   month:{a:80,  b:60},   ytd:{a:304, b:234}},
+      {l:'Rent',        g:'glr', gn:GL.rent.num,      month:{a:60,  b:80},   ytd:{a:228, b:312}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:60,  b:40},   ytd:{a:228, b:156}},
+    ]},
+  mugam:  {n:'Muğam Dünyası',r:{month:7.2, ytd:7.0}, b_total:{month:400, ytd:1560},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:200, b:190},  ytd:{a:760, b:741}},
+      {l:'Services',    g:'glsv',gn:GL.service.num,   month:{a:120, b:100},  ytd:{a:456, b:390}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:100, b:110},  ytd:{a:380, b:429}},
+    ]},
+  ince:   {n:'İncəsənət',   r:{month:8.8, ytd:8.5}, b_total:{month:750, ytd:2925},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:350, b:380},  ytd:{a:1330,b:1482}},
+      {l:'Services',    g:'glsv',gn:GL.service.num,   month:{a:180, b:200},  ytd:{a:684, b:780}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:150, b:170},  ytd:{a:570, b:663}},
+    ]},
+  film:   {n:'Film Gecəsi', r:{month:6.4, ytd:6.2}, b_total:{month:280, ytd:1092},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:160, b:140},  ytd:{a:608, b:546}},
+      {l:'Licences',    g:'glr', gn:GL.license.num,   month:{a:100, b:90},   ytd:{a:380, b:351}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:50,  b:50},   ytd:{a:190, b:195}},
+    ]},
+  futbol: {n:'Futbol Review',r:{month:7.8, ytd:7.6}, b_total:{month:850, ytd:3315},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:430, b:400},  ytd:{a:1634,b:1560}},
+      {l:'Broadcast',   g:'glsv',gn:GL.broadcast.num, month:{a:170, b:150},  ytd:{a:646, b:585}},
+      {l:'Services',    g:'glsv',gn:GL.service.num,   month:{a:180, b:180},  ytd:{a:684, b:702}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:120, b:120},  ytd:{a:456, b:468}},
+    ]},
+  tennis: {n:'Tennis Turniri',r:{month:6.5, ytd:6.3}, b_total:{month:500, ytd:1950},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:280, b:270},  ytd:{a:1064,b:1053}},
+      {l:'Broadcast',   g:'glsv',gn:GL.broadcast.num, month:{a:130, b:120},  ytd:{a:494, b:468}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:110, b:110},  ytd:{a:418, b:429}},
+    ]},
+  idman_x:{n:'İdman Xəbərləri',r:{month:5.9, ytd:5.8}, b_total:{month:400, ytd:1560},
+    cs:[
+      {l:'Salary',      g:'gls', gn:GL.salary.num,    month:{a:220, b:210},  ytd:{a:836, b:819}},
+      {l:'Services',    g:'glsv',gn:GL.service.num,   month:{a:100, b:100},  ytd:{a:380, b:390}},
+      {l:'Depreciation',g:'gld', gn:GL.deprec.num,    month:{a:60,  b:90},   ytd:{a:228, b:351}},
+    ]},
+};
+
+/* Helpers — period-aware */
+function pv(id, field){ // get programme cost field for active period
+  const c=PROG_COSTS[id];
+  if(!c) return 0;
+  return c.cs.reduce((s,row)=>s+(row[PERIOD]?row[PERIOD][field]||0:0),0);
+}
+function progTotal(id){ return pv(id,'a'); }
+function progBudget(id){ return pv(id,'b'); }
+function progRating(id){ const c=PROG_COSTS[id]; return c?c.r[PERIOD]:null; }
+
+/* ── CHANNEL definitions ── */
+const CHANNELS = {
+  aztv:  {name:'AZTV',          color:'#1558B0', r:{month:9.1,ytd:8.9},
+    progs:[{id:'busehr',n:'Bu Şəhər'},{id:'xeber',n:'AZTV Xəbər'},{id:'hedef',n:'Hədəf'}],
+    other:{n:'Other programmes', month:{a:6040,b:5550}, ytd:{a:22952,b:21645}}},
+  medeni:{name:'Mədəniyyət TV', color:'#8A6000', r:{month:9.5,ytd:9.2},
+    progs:[{id:'mugam',n:'Muğam Dünyası'},{id:'ince',n:'İncəsənət'},{id:'film',n:'Film Gecəsi'}],
+    other:{n:'Other programmes', month:{a:1390,b:1570}, ytd:{a:5282,b:6123}}},
+  idman: {name:'İdman TV',      color:'#0F7A4A', r:{month:8.2,ytd:8.0},
+    progs:[{id:'futbol',n:'Futbol Review'},{id:'tennis',n:'Tennis Turniri'},{id:'idman_x',n:'İdman Xəbərləri'}],
+    other:{n:'Other programmes', month:{a:2200,b:2000}, ytd:{a:8360,b:7800}}},
+};
+
+function chTotal(chId){
+  const ch=CHANNELS[chId]; if(!ch) return{a:0,b:0};
+  let a=ch.progs.reduce((s,p)=>s+progTotal(p.id),0)+(ch.other?ch.other[PERIOD].a:0);
+  let b=ch.progs.reduce((s,p)=>s+progBudget(p.id),0)+(ch.other?ch.other[PERIOD].b:0);
+  return{a,b};
+}
+
+/* Overheads — period-aware */
+const OVERHEADS = {month:{a:3120,b:3200}, ytd:{a:11856,b:12480}};
+function getOverheads(){ return OVERHEADS[PERIOD]; }
+
+/* ── COST TYPE definitions ── */
+const COST_TYPES = [
+  { id:'sal',  name:'Salary Expense',      icon:'ti-users',         ic:'ic-sal', bar:'bar-sal',
+    alloc:'at-off', allocLbl:'Per employee per episode', gl:GL.salary, gl2:GL.sspf,
+    desc:'Gross salary + employer SSPF. Allocated per employee per episode via WFM.',
+    getCh:(chId)=>{const ch=CHANNELS[chId];if(!ch)return{a:0,b:0};
+      const a=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Salary')||{})[PERIOD]?.a||0:0)},0);
+      const b=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Salary')||{})[PERIOD]?.b||0:0)},0);
+      return{a,b};},
+    getProg:(id)=>{const c=PROG_COSTS[id];const row=c?c.cs.find(x=>x.l==='Salary'):null;return row?{a:row[PERIOD].a,b:row[PERIOD].b}:{a:0,b:0};},
+    eps:{
+      xeber:[
+        {ep:'Ep 01 · 01.04.2026',a:92, b:105,cc4:'News Editorial'},
+        {ep:'Ep 02 · 02.04.2026',a:88, b:105,cc4:'News Editorial'},
+        {ep:'Ep 03 · 03.04.2026',a:94, b:105,cc4:'Camera operators'},
+        {ep:'Ep 04 · 07.04.2026',a:90, b:105,cc4:'Video editing (shared)'},
+        {ep:'Ep 05 · 08.04.2026',a:96, b:105,cc4:'Audio / Sound'},
+      ],
+      hedef:[
+        {ep:'Ep 01 · 06.04.2026',a:126,b:115,cc4:'News Editorial'},
+        {ep:'Ep 02 · 13.04.2026',a:118,b:115,cc4:'Camera operators'},
+        {ep:'Ep 03 · 20.04.2026',a:122,b:115,cc4:'Graphics'},
+        {ep:'Ep 04 · 27.04.2026',a:130,b:115,cc4:'News Editorial'},
+      ],
+      busehr:[
+        {ep:'Ep 01 · 01.04.2026',a:48, b:45, cc4:'Camera operators'},
+        {ep:'Ep 02 · 08.04.2026',a:52, b:45, cc4:'Video editing (shared)'},
+        {ep:'Ep 03 · 15.04.2026',a:46, b:45, cc4:'Audio / Sound'},
+        {ep:'Ep 04 · 22.04.2026',a:50, b:45, cc4:'Camera operators'},
+      ],
+    }
+  },
+  { id:'lic',  name:'Licenses',            icon:'ti-certificate',   ic:'ic-lic', bar:'bar-lic',
+    alloc:'at-pct', allocLbl:'Predetermined % in ERP', gl:GL.license, gl2:null,
+    desc:'Software, broadcast and content licences.',
+    getCh:(chId)=>{const ch=CHANNELS[chId];if(!ch)return{a:0,b:0};
+      const a=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Licences')||{})[PERIOD]?.a||0:0)},0);
+      const b=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Licences')||{})[PERIOD]?.b||0:0)},0);
+      return{a,b};},
+    getProg:(id)=>{const c=PROG_COSTS[id];const row=c?c.cs.find(x=>x.l==='Licences'):null;return row&&row[PERIOD]?{a:row[PERIOD].a,b:row[PERIOD].b}:{a:0,b:0};},
+    eps:{}},
+  { id:'bro',  name:'Broadcast Expenses',  icon:'ti-antenna',       ic:'ic-bro', bar:'bar-bro',
+    alloc:'at-pct', allocLbl:'Airtime-based allocation', gl:GL.broadcast, gl2:null,
+    desc:'Transmission, satellite and technical broadcast costs.',
+    getCh:(chId)=>{const ch=CHANNELS[chId];if(!ch)return{a:0,b:0};
+      const a=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Broadcast')||{})[PERIOD]?.a||0:0)},0);
+      const b=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Broadcast')||{})[PERIOD]?.b||0:0)},0);
+      return{a,b};},
+    getProg:(id)=>{const c=PROG_COSTS[id];const row=c?c.cs.find(x=>x.l==='Broadcast'):null;return row&&row[PERIOD]?{a:row[PERIOD].a,b:row[PERIOD].b}:{a:0,b:0};},
+    eps:{}},
+  { id:'svc',  name:'Production Services', icon:'ti-tools',         ic:'ic-bro', bar:'bar-bro',
+    alloc:'at-pct', allocLbl:'Programme-based allocation', gl:GL.service, gl2:null,
+    desc:'Production and technical services per programme.',
+    getCh:(chId)=>{const ch=CHANNELS[chId];if(!ch)return{a:0,b:0};
+      const a=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Services')||{})[PERIOD]?.a||0:0)},0);
+      const b=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Services')||{})[PERIOD]?.b||0:0)},0);
+      return{a,b};},
+    getProg:(id)=>{const c=PROG_COSTS[id];const row=c?c.cs.find(x=>x.l==='Services'):null;return row&&row[PERIOD]?{a:row[PERIOD].a,b:row[PERIOD].b}:{a:0,b:0};},
+    eps:{}},
+  { id:'dep',  name:'Depreciation',        icon:'ti-chart-line',    ic:'ic-sec', bar:'bar-sec',
+    alloc:'at-pct', allocLbl:'Asset-based allocation', gl:GL.deprec, gl2:null,
+    desc:'Depreciation of production equipment and assets.',
+    getCh:(chId)=>{const ch=CHANNELS[chId];if(!ch)return{a:0,b:0};
+      const a=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Depreciation')||{})[PERIOD]?.a||0:0)},0);
+      const b=ch.progs.reduce((s,p)=>{const c=PROG_COSTS[p.id];return s+(c?(c.cs.find(x=>x.l==='Depreciation')||{})[PERIOD]?.b||0:0)},0);
+      return{a,b};},
+    getProg:(id)=>{const c=PROG_COSTS[id];const row=c?c.cs.find(x=>x.l==='Depreciation'):null;return row&&row[PERIOD]?{a:row[PERIOD].a,b:row[PERIOD].b}:{a:0,b:0};},
+    eps:{}},
+  { id:'utl',  name:'Utility Costs',       icon:'ti-bolt',          ic:'ic-utl', bar:'bar-utl',
+    alloc:'at-co', allocLbl:'Company level overhead', gl:GL.utility, gl2:null,
+    desc:'Electricity, water, heating. Company-level overhead.',
+    getCh:()=>({a:0,b:0}), getProg:()=>({a:0,b:0}), eps:{}},
+  { id:'sec',  name:'Security',            icon:'ti-shield',        ic:'ic-sec', bar:'bar-sec',
+    alloc:'at-co', allocLbl:'Company level overhead', gl:GL.security, gl2:null,
+    desc:'Security services. General company overhead.',
+    getCh:()=>({a:0,b:0}), getProg:()=>({a:0,b:0}), eps:{}},
+  { id:'bnk',  name:'Bank Service',        icon:'ti-building-bank', ic:'ic-bnk', bar:'bar-bnk',
+    alloc:'at-co', allocLbl:'Finance cost — company level', gl:GL.bank, gl2:null,
+    desc:'Bank charges, FX, interest. Finance cost.',
+    getCh:()=>({a:0,b:0}), getProg:()=>({a:0,b:0}), eps:{}},
+];
+
+function getTotalAll(){
+  let a=0,b=0;
+  Object.keys(CHANNELS).forEach(chId=>{const t=chTotal(chId);a+=t.a;b+=t.b;});
+  const oh=getOverheads();a+=oh.a;b+=oh.b;
+  return{a,b};
+}
+
+/* Period switch */
+function setPeriod(p){
+  PERIOD=p;
+  // Update button styles
+  const mb=document.getElementById('btn-month');
+  const yb=document.getElementById('btn-ytd');
+  if(mb&&yb){
+    const activeStyle='background:#FDF5E0;border-color:#C8952A;color:#8A6000;font-weight:700';
+    const inactiveStyle='background:none;border-color:#C8952A;color:#8A6000;font-weight:700;opacity:.55';
+    mb.style.cssText=`display:inline-flex;align-items:center;gap:5px;padding:.25rem .7rem;border-radius:6px;border:1.5px solid;cursor:pointer;font-size:11px;font-family:var(--font);transition:all .15s;${p==='month'?activeStyle:inactiveStyle}`;
+    yb.style.cssText=`display:inline-flex;align-items:center;gap:5px;padding:.25rem .7rem;border-radius:6px;border:1.5px solid;cursor:pointer;font-size:11px;font-family:var(--font);transition:all .15s;${p==='ytd'?activeStyle:inactiveStyle}`;
+    // Update period labels
+    const lbl=p==='month'?'April 2026':'YTD · Jan–Apr 2026';
+    document.querySelectorAll('.period-label').forEach(el=>el.textContent=lbl);
+    // Update sub-labels
+    document.querySelectorAll('[id="a1-table-sub"]').forEach(el=>el.textContent=`AZN '000 · ${lbl} · Illustrative`);
+    document.querySelectorAll('[id="ch-sub"]').forEach(el=>{if(el.textContent.includes('·'))el.textContent=el.textContent.replace(/·.*AZN/,`· ${lbl} · AZN`);});
+  }
+  // Re-render
+  const curTitle=document.getElementById('a1-table-title');
+  if(curTitle&&curTitle.innerHTML.includes('episode detail')){
+    renderA1Tree();
+  } else {
+    renderA1Tree();
+  }
+  bEnt();
+  // Re-drill channel if open
+  if(selCh2){const el=document.querySelector(`#et .cr.sel`);if(el)drCh2(selCh2,el);}
+}
+
+/* ============================================================
+   ANNEX 1 — Tree state
+   ============================================================ */
+const treeState = {};
+COST_TYPES.forEach(ct=>{
+  treeState[ct.id]={open:false, channels:{}};
+  Object.keys(CHANNELS).forEach(chId=>{
+    treeState[ct.id].channels[chId]={open:false, progs:{}};
+    CHANNELS[chId].progs.forEach(p=>{
+      treeState[ct.id].channels[chId].progs[p.id]={open:false};
+    });
+  });
+});
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+let a1Level=0, a1Cost=null, a1Channel=null, a1Prog=null;
+
+function sp(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('t-'+p).classList.add('active');
+  if(p==='a2') bEnt();
+  if(p==='a3') buildCOA();
+}
+
+function fmtK(n){
+  if(n===0) return '—';
+  if(n>=1000000) return (n/1000000).toFixed(1)+'M';
+  return n.toLocaleString('en-US')+'K';
+}
+function fmtKs(n){ return n.toLocaleString('en-US')+'K'; }
+
+function vp(a,b){return b?((a-b)/b*100):0;}
+function vfmt(a,b){
+  const v=vp(a,b);
+  const sign=v>=0?'+':'';
+  const cls=v>0?'vpos':'vneg';
+  return{s:sign+v.toFixed(1)+'%',c:cls};
+}
+
+/* ============================================================
+   ANNEX 1 — TREE VIEW
+   ============================================================ */
+function renderA1(){renderA1Summary();renderA1Tree();}
+
+function renderA1Summary(){
+  const sg=document.getElementById('a1-sum');
+  const tot=getTotalAll();
+  const v=vfmt(tot.a,tot.b);
+  const periodLbl=PERIOD==='month'?'April 2026':'YTD Jan–Apr 2026';
+  const items=[
+    {val:fmtKs(tot.a), lbl:'Total cost', sub:`AZN '000 · ${periodLbl}`, col:null},
+    {val:fmtKs(tot.b), lbl:'Budget',     sub:'Period plan', col:'var(--text3)'},
+    {val:v.s,          lbl:'Variance',   sub:'Actual vs budget', col:v.c==='vpos'?'var(--red)':'var(--green)'},
+    {val:COST_TYPES.length, lbl:'Cost categories', sub:'Per NAS/IFRS', col:null},
+  ];
+  sg.innerHTML=items.map(i=>`<div class="sum-card"><div class="sum-val" style="${i.col?'color:'+i.col:''}">${i.val}</div><div class="sum-lbl">${i.lbl}</div><div class="sum-sub">${i.sub}</div></div>`).join('');
+  const bb=document.getElementById('a1-back-btn');
+  if(bb) bb.style.display='none';
+  document.getElementById('a1-bc').innerHTML='';
+}
+
+function renderA1Tree(){
+  const periodLbl=PERIOD==='month'?'April 2026':'YTD · Jan–Apr 2026';
+  document.getElementById('a1-table-title').innerHTML=`<i class="ti ti-chart-treemap"></i>Cost structure — click to expand`;
+  document.getElementById('a1-table-sub').textContent=`AZN '000 · ${periodLbl} · Illustrative`;
+  document.getElementById('a1-hint').innerHTML=`<i class="ti ti-hand-click"></i>Click a cost category to expand channels. Click a channel to see programmes. Click a programme for episode detail.`;
+
+  const tot=getTotalAll();
+  let h=`<thead><tr>
+    <th style="text-align:left;width:36%">Cost category / Channel / Programme</th>
+    <th style="text-align:left;width:10%">GL account</th>
+    <th style="text-align:left;width:12%">Allocation</th>
+    <th style="width:90px">Actual</th>
+    <th style="width:90px">Budget</th>
+    <th style="width:80px">Variance</th>
+    <th style="min-width:120px">Share</th>
+  </tr></thead><tbody>`;
+
+  COST_TYPES.forEach(ct=>{
+    let ctA=0,ctB=0;
+    if(ct.alloc==='at-co'){
+      const oh=getOverheads();
+      if(ct.id==='utl'){const r=oh.a>3120?oh.a*0.58:1800;ctA=Math.round(r);ctB=PERIOD==='month'?1900:7410;}
+      else if(ct.id==='sec'){const r=oh.a>3120?oh.a*0.29:900;ctA=Math.round(r);ctB=PERIOD==='month'?900:3510;}
+      else if(ct.id==='bnk'){const r=oh.a>3120?oh.a*0.13:420;ctA=Math.round(r);ctB=PERIOD==='month'?400:1560;}
+    } else {
+      Object.keys(CHANNELS).forEach(chId=>{const v=ct.getCh(chId);ctA+=v.a;ctB+=v.b;});
+    }
+    const hasCh=ct.alloc!=='at-co'&&ctA>0;
+    const st=treeState[ct.id];
+    const v=vfmt(ctA,ctB);
+    const pct=tot.a?Math.round(ctA/tot.a*100):0;
+    const tog=hasCh?`<span class="coa-toggle${st.open?' open':''}" onclick="event.stopPropagation();togCT('${ct.id}')"><i class="ti ti-chevron-right"></i></span>`:`<span style="display:inline-block;width:20px"></span>`;
+
+    h+=`<tr class="pnl-row${hasCh?' clickable':''} group0-row" onclick="${hasCh?`togCT('${ct.id}')`:''}" style="cursor:${hasCh?'pointer':'default'}">
+      <td><div style="display:flex;align-items:center;gap:6px;padding-left:4px">
+        ${tog}
+        <div class="cost-icon ${ct.ic}" style="width:28px;height:28px;font-size:14px"><i class="ti ${ct.icon}"></i></div>
+        <div><div style="font-weight:700;font-size:14px;color:var(--navy)">${ct.name}</div>
+        <div style="font-size:11px;color:var(--text3)">${ct.desc}</div></div>
+      </div></td>
+      <td><span class="coa-code" style="font-size:10px">${ct.gl.num}</span>${ct.gl2?`<br><span class="coa-code" style="font-size:10px;margin-top:2px;display:inline-block">${ct.gl2.num}</span>`:''}</td>
+      <td><span class="alloc-tag ${ct.alloc}">${ct.allocLbl}</span></td>
+      <td class="num">${fmtKs(ctA)}</td>
+      <td class="num-muted">${fmtKs(ctB)}</td>
+      <td class="${v.c}">${v.s}</td>
+      <td><div class="bar-cell"><div class="bar-wrap"><div class="bar-fill ${ct.bar}" style="width:${pct}%"></div></div><span class="bar-pct">${pct}%</span></div></td>
+    </tr>`;
+
+    if(hasCh&&st.open){
+      Object.keys(CHANNELS).forEach(chId=>{
+        const ch=CHANNELS[chId];
+        const cv=ct.getCh(chId);
+        if(cv.a===0&&cv.b===0) return;
+        const chSt=st.channels[chId];
+        const hasP=ch.progs.some(p=>ct.getProg(p.id).a>0);
+        const vch=vfmt(cv.a,cv.b);
+        const pctCh=ctA?Math.round(cv.a/ctA*100):0;
+        const togCh=hasP?`<span class="coa-toggle${chSt.open?' open':''}" onclick="event.stopPropagation();togCH('${ct.id}','${chId}')"><i class="ti ti-chevron-right"></i></span>`:`<span style="display:inline-block;width:20px"></span>`;
+
+        h+=`<tr class="pnl-row${hasP?' clickable':''} group1-row" onclick="${hasP?`togCH('${ct.id}','${chId}')`:''}" style="background:#F5F8FC;cursor:${hasP?'pointer':'default'}">
+          <td><div style="display:flex;align-items:center;gap:6px;padding-left:28px">
+            ${togCh}
+            <div class="item-dot" style="background:${ch.color}"></div>
+            <div><div style="display:flex;align-items:center;gap:5px"><span style="padding:.15rem .45rem;border-radius:4px;font-size:10px;font-weight:700;background:#EEF5FD;color:#0C2340;border:1px solid #C2D8F5">CC1</span><span style="font-weight:600;font-size:13px">${ch.name}</span></div>
+            <div style="font-size:11px;color:var(--text3)">${hasP?'Click to expand programmes':'Direct allocation'}</div></div>
+          </div></td>
+          <td></td><td></td>
+          <td class="num">${fmtKs(cv.a)}</td>
+          <td class="num-muted">${fmtKs(cv.b)}</td>
+          <td class="${vch.c}">${vch.s}</td>
+          <td><div class="bar-cell"><div class="bar-wrap"><div class="bar-fill ${ct.bar}" style="width:${pctCh}%"></div></div><span class="bar-pct">${pctCh}%</span></div></td>
+        </tr>`;
+
+        if(hasP&&chSt.open){
+          ch.progs.forEach(p=>{
+            const pv=ct.getProg(p.id);
+            if(pv.a===0&&pv.b===0) return;
+            const eps=ct.eps&&ct.eps[p.id]?ct.eps[p.id]:[];
+            const hasEps=eps.length>0;
+            const progSt=treeState[ct.id].channels[chId].progs[p.id]||{open:false};
+            const vprog=vfmt(pv.a,pv.b);
+            const pctP=cv.a?Math.round(pv.a/cv.a*100):0;
+            const togP=hasEps?`<span class="coa-toggle${progSt.open?' open':''}" onclick="event.stopPropagation();togProg('${ct.id}','${chId}','${p.id}')"><i class="ti ti-chevron-right"></i></span>`:`<span style="display:inline-block;width:20px"></span>`;
+
+            h+=`<tr class="pnl-row${hasEps?' clickable':''}" onclick="${hasEps?`togProg('${ct.id}','${chId}','${p.id}')`:''}\" style="background:#EEF6FF;cursor:${hasEps?'pointer':'default'}">
+              <td><div style="display:flex;align-items:center;gap:6px;padding-left:56px">
+                ${togP}
+                <div class="item-dot" style="background:#5B9BD5;width:8px;height:8px"></div>
+                <div><div style="display:flex;align-items:center;gap:5px"><span style="padding:.15rem .45rem;border-radius:4px;font-size:10px;font-weight:700;background:#EAF5F0;color:#0F7A4A;border:1px solid #A8DFC4">CC2</span><span style="font-weight:600;font-size:13px">${p.n}</span></div>
+                ${hasEps?`<div style="font-size:11px;color:var(--text3)">${progSt.open?'Click to collapse':'Click to expand episodes'}</div>`:''}
+                </div>
+              </div></td>
+              <td></td><td></td>
+              <td class="num">${fmtKs(pv.a)}</td>
+              <td class="num-muted">${fmtKs(pv.b)}</td>
+              <td class="${vprog.c}">${vprog.s}</td>
+              <td><div class="bar-cell"><div class="bar-wrap"><div class="bar-fill ${ct.bar}" style="width:${pctP}%"></div></div><span class="bar-pct">${pctP}%</span></div></td>
+            </tr>`;
+
+            if(hasEps&&progSt.open){
+              eps.forEach(e=>{
+                const ve=vfmt(e.a,e.b);
+                const pctE=e.b?Math.min(100,Math.round(e.a/e.b*100)):0;
+                h+=`<tr class="pnl-row" style="background:#F8FBFF">
+                  <td><div style="display:flex;align-items:center;gap:6px;padding-left:82px">
+                    <span style="display:inline-block;width:20px"></span>
+                    <span class="ep-badge" style="font-size:10px">CC3</span>
+                    <span style="font-size:12px;font-weight:500;color:var(--text2)">${e.ep}</span>
+                  </div></td>
+                  <td><span style="padding:.15rem .45rem;border-radius:4px;font-size:10px;font-weight:700;background:#FDF0E4;color:#8A4800;border:1px solid #F0C890">CC4</span> <span class="cc4-badge" style="font-size:10px">${e.cc4}</span></td>
+                  <td></td>
+                  <td class="num" style="font-size:12px">${e.a}K</td>
+                  <td class="num-muted" style="font-size:12px">${e.b}K</td>
+                  <td class="${ve.c}" style="font-size:11px">${ve.s}</td>
+                  <td><div class="bar-cell"><div class="bar-wrap"><div class="bar-fill ${ct.bar}" style="width:${pctE}%"></div></div><span class="bar-pct" style="font-size:10px">${pctE}%</span></div></td>
+                </tr>`;
+              });
+              const totEA=eps.reduce((s,e)=>s+e.a,0);
+              const totEB=eps.reduce((s,e)=>s+e.b,0);
+              const veSub=vfmt(totEA,totEB);
+              h+=`<tr class="pnl-row subtotal" style="background:#F0F4F8">
+                <td><div style="padding-left:82px;font-size:11px;color:var(--text3)">${eps.length} episodes shown · Period total: ${fmtKs(pv.a)}</div></td>
+                <td></td><td></td>
+                <td class="num" style="font-size:12px">${totEA}K</td>
+                <td class="num-muted" style="font-size:12px">${totEB}K</td>
+                <td class="${veSub.c}" style="font-size:11px">${veSub.s}</td>
+                <td></td>
+              </tr>`;
+            }
+          });
+          if(ch.other&&ch.other[PERIOD].a>0){
+            const voth=vfmt(ch.other[PERIOD].a,ch.other[PERIOD].b);
+            h+=`<tr class="pnl-row" style="background:#EEF6FF">
+              <td><div style="padding-left:76px;font-size:12px;color:var(--text3)">${ch.other.n}</div></td>
+              <td></td><td></td>
+              <td class="num-muted">${fmtKs(ch.other[PERIOD].a)}</td>
+              <td class="num-muted">${fmtKs(ch.other[PERIOD].b)}</td>
+              <td class="${voth.c}" style="font-size:11px">${voth.s}</td>
+              <td></td>
+            </tr>`;
+          }
+        }
+      });
+    }
+  });
+
+  const vt=vfmt(tot.a,tot.b);
+  h+=`<tr class="pnl-row total">
+    <td colspan="3"><div style="font-weight:700;font-size:14px;color:var(--navy);padding-left:8px">Total costs</div></td>
+    <td class="num">${fmtKs(tot.a)}</td>
+    <td class="num-muted">${fmtKs(tot.b)}</td>
+    <td class="${vt.c}">${vt.s}</td>
+    <td><div class="bar-cell"><div class="bar-wrap"><div class="bar-fill bar-sal" style="width:100%"></div></div><span class="bar-pct">100%</span></div></td>
+  </tr></tbody>`;
+
+  document.getElementById('a1-table').innerHTML=h;
+}
+
+function togCT(ctId){treeState[ctId].open=!treeState[ctId].open;renderA1Tree();}
+function togCH(ctId,chId){treeState[ctId].channels[chId].open=!treeState[ctId].channels[chId].open;renderA1Tree();}
+function togProg(ctId,chId,progId){
+  if(!treeState[ctId].channels[chId].progs[progId])
+    treeState[ctId].channels[chId].progs[progId]={open:false};
+  treeState[ctId].channels[chId].progs[progId].open=!treeState[ctId].channels[chId].progs[progId].open;
+  renderA1Tree();
+}
+function goBack(){renderA1Tree();const bb=document.getElementById('a1-back-btn');if(bb)bb.style.display='none';document.getElementById('a1-bc').innerHTML='';}
+
+/* ============================================================
+   ANNEX 2
+   ============================================================ */
+function rh(r){return r?`<div class="ratw"><div class="ratb"><div class="ratf" style="width:${r/10*100}%"></div></div><span class="ratv">${r}</span></div>`:'<span style="color:var(--text3);font-size:11px">n/a</span>'}
+let selCh2=null;
+
+function bEnt(){
+  const periodLbl=PERIOD==='month'?'April 2026':'YTD · Jan–Apr 2026';
+  let ta=0,tb=0;
+  let h=`<thead><tr><th>Channel / Unit</th><th>Actual</th><th>Budget</th><th>Variance</th><th>Rating</th><th>Actual / Rating</th></tr></thead><tbody>`;
+  Object.entries(CHANNELS).forEach(([chId,ch])=>{
+    const t=chTotal(chId);
+    const v=vfmt(t.a,t.b);
+    const r=ch.r[PERIOD];
+    const ar=r?(t.a/r).toFixed(0):'—';
+    h+=`<tr class="cr" onclick="drCh2('${chId}',this)"><td><div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:${ch.color}"></div><span style="font-weight:600">${ch.name}</span><i class="ti ti-chevron-right" style="font-size:11px;color:var(--text3);margin-left:auto"></i></div></td><td class="act">${fmtKs(t.a)}</td><td class="bud">${fmtKs(t.b)}</td><td><span class="${v.c}">${v.s}</span></td><td>${rh(r)}</td><td style="font-family:var(--mono);font-size:12px;color:var(--text2)">${ar}</td></tr>`;
+    ta+=t.a;tb+=t.b;
+  });
+  const oh=getOverheads();
+  const vo=vfmt(oh.a,oh.b);
+  h+=`<tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:#5A6878"></div><span style="font-weight:600">Overheads</span></div></td><td class="act">${fmtKs(oh.a)}</td><td class="bud">${fmtKs(oh.b)}</td><td><span class="${vo.c}">${vo.s}</span></td><td>—</td><td>—</td></tr>`;
+  ta+=oh.a;tb+=oh.b;
+  const tv=vfmt(ta,tb);
+  h+=`</tbody><tfoot><tr class="totr"><td>Total</td><td class="act">${fmtKs(ta)}</td><td class="bud">${fmtKs(tb)}</td><td><span class="${tv.c}">${tv.s}</span></td><td></td><td></td></tr></tfoot>`;
+  document.getElementById('et').innerHTML=h;
+  document.querySelectorAll('.period-label').forEach(el=>el.textContent=periodLbl);
+}
+
+function drCh2(chId,el){
+  selCh2=chId;
+  document.querySelectorAll('#et .cr').forEach(r=>r.classList.remove('sel'));
+  el.classList.add('sel');
+  const ch=CHANNELS[chId];
+  const periodLbl=PERIOD==='month'?'April 2026':'YTD · Jan–Apr 2026';
+  document.getElementById('ch-title').textContent='Report of channel — '+ch.name;
+  document.getElementById('ch-sub').textContent=`${ch.name} · ${periodLbl} · AZN '000`;
+  document.getElementById('ch-ph').style.display='none';
+  document.getElementById('ch-ct').style.display='block';
+  closePD();
+  let ta=0,tb=0;
+  let h=`<thead><tr><th>Programme</th><th>Actual</th><th>Budget</th><th>Variance</th><th>Rating</th><th>Actual / Rating</th></tr></thead><tbody>`;
+  ch.progs.forEach(p=>{
+    const pt=progTotal(p.id);
+    const pb=progBudget(p.id);
+    const hd=!!PROG_COSTS[p.id];
+    const v=vfmt(pt,pb);
+    const pr=progRating(p.id);
+    const ar=pr?(pt/pr).toFixed(0):'—';
+    h+=`<tr class="${hd?'cr':''}" ${hd?`onclick="drProg2('${p.id}','${chId}',this)"`:''}>
+      <td><div style="display:flex;align-items:center;gap:8px"><div style="width:8px;height:8px;border-radius:50%;background:${ch.color}"></div><span style="${hd?'font-weight:600':'color:var(--text2)'}">${p.n}</span>${hd?'<i class="ti ti-chevron-right" style="font-size:11px;color:var(--text3);margin-left:auto"></i>':''}</div></td>
+      <td class="act">${fmtKs(pt)}</td><td class="bud">${fmtKs(pb)}</td><td><span class="${v.c}">${v.s}</span></td><td>${rh(pr)}</td><td style="font-family:var(--mono);font-size:12px;color:var(--text2)">${ar}</td>
+    </tr>`;
+    ta+=pt;tb+=pb;
+  });
+  if(ch.other){
+    const od=ch.other[PERIOD];
+    const vo=vfmt(od.a,od.b);
+    h+=`<tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:8px;height:8px;border-radius:50%;background:#C0C0C0"></div><span style="color:var(--text2)">${ch.other.n}</span></div></td><td class="act">${fmtKs(od.a)}</td><td class="bud">${fmtKs(od.b)}</td><td><span class="${vo.c}">${vo.s}</span></td><td>—</td><td>—</td></tr>`;
+    ta+=od.a;tb+=od.b;
+  }
+  const tv=vfmt(ta,tb);
+  h+=`</tbody><tfoot><tr class="totr"><td>Total — ${ch.name}</td><td class="act">${fmtKs(ta)}</td><td class="bud">${fmtKs(tb)}</td><td><span class="${tv.c}">${tv.s}</span></td><td></td><td></td></tr></tfoot>`;
+  document.getElementById('cht').innerHTML=h;
+}
+
+function drProg2(id,chId,el){
+  document.querySelectorAll('#cht .cr').forEach(r=>r.classList.remove('sel'));
+  el.classList.add('sel');
+  const pd=PROG_COSTS[id];if(!pd)return;
+  const periodLbl=PERIOD==='month'?'April 2026':'YTD · Jan–Apr 2026';
+  document.getElementById('pt').textContent=`Programme report — ${pd.n} · ${periodLbl}`;
+  const d=document.getElementById('pdd');d.classList.add('open');d.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const ta=progTotal(id),tb=progBudget(id);
+  let h=`<thead><tr><th>GL account</th><th>GL #</th><th>Actual</th><th>Budget</th><th>Variance</th></tr></thead><tbody>`;
+  pd.cs.forEach(c=>{
+    const cv=c[PERIOD];
+    const v=vfmt(cv.a,cv.b);
+    h+=`<tr><td><div style="display:flex;align-items:center"><div class="gl-dot ${c.g}"></div>${c.l}</div></td><td><span class="coa-code" style="font-size:10px">${c.gn}</span></td><td class="act">${fmtKs(cv.a)}</td><td class="bud">${fmtKs(cv.b)}</td><td><span class="${v.c}">${v.s}</span></td></tr>`;
+  });
+  const tv=vfmt(ta,tb);
+  h+=`</tbody><tfoot><tr class="totr"><td>Total</td><td></td><td class="act">${fmtKs(ta)}</td><td class="bud">${fmtKs(tb)}</td><td><span class="${tv.c}">${tv.s}</span></td></tr></tfoot>`;
+  document.getElementById('pct').innerHTML=h;
+  const rat=progRating(id);
+  const vnum=vp(ta,tb);
+  const kpis=[
+    {v:fmtKs(ta), l:'Actual cost', s:`AZN '000 · ${periodLbl}`, col:null},
+    {v:(vnum>0?'+':'')+vnum.toFixed(1)+'%', l:'Variance vs budget', s:'vs '+fmtKs(tb)+' budget', col:vnum>0?'var(--red)':'var(--green)'},
+    {v:rat||'—', l:'Audience rating', s:'out of 10.0', col:'var(--blue2)'},
+    {v:rat?(ta/rat).toFixed(0)+'K':'—', l:'Cost per rating point', s:`AZN '000`, col:null},
+    {v:rat?(ta/rat/100).toFixed(2):'—', l:'AZN per 1k viewers', s:'Estimated', col:null},
+    {v:vnum>15?'Review needed':vnum<-15?'Under-delivering':'On track', l:'Budget status', s:'Management indicator', col:vnum>15?'var(--red)':vnum<-15?'var(--blue2)':'var(--green)'},
+  ];
+  document.getElementById('pkpi').innerHTML=kpis.map(k=>`<div class="kcard"><div class="kval" style="${k.col?'color:'+k.col:''}">${k.v}</div><div class="klbl">${k.l}</div><div class="ksub">${k.s}</div></div>`).join('');
+}
+function closePD(){document.getElementById('pdd').classList.remove('open');document.querySelectorAll('#cht .cr').forEach(r=>r.classList.remove('sel'));}
+
+/* ============================================================
+   CHART OF ACCOUNTS
+   ============================================================ */
+const COA=[
+  {code:'007',name:'Expenses',indent:0,group:0,hasChildren:true,id:'g007',parent:null},
+  {code:'070',name:'Cost of production (Satışın maya dəyəri)',indent:1,group:1,hasChildren:true,id:'g070',parent:'g007'},
+  {code:'701',name:'Cost of programme / episode',indent:2,group:2,hasChildren:true,id:'g701',parent:'g070'},
+  {code:'701.01',name:'Raw materials and consumables (Xammal)',indent:3,group:'leaf',type:'Active',id:'l70101',parent:'g701'},
+  {code:'701.02',name:'Salary expense — production staff',indent:3,group:'leaf',type:'Active',id:'l70102',parent:'g701'},
+  {code:'701.03',name:'Licences and content rights',indent:3,group:'leaf',type:'Active',id:'l70103',parent:'g701'},
+  {code:'701.04',name:'Broadcast and transmission expenses',indent:3,group:'leaf',type:'Active',id:'l70104',parent:'g701'},
+  {code:'701.05',name:'News agency costs',indent:3,group:'leaf',type:'Active',id:'l70105',parent:'g701'},
+  {code:'701.06',name:'Production and technical services',indent:3,group:'leaf',type:'Active',id:'l70106',parent:'g701'},
+  {code:'701.07',name:'Depreciation — production equipment',indent:3,group:'leaf',type:'Active',id:'l70107',parent:'g701'},
+  {code:'701.08',name:'Employer social contributions (SSPF)',indent:3,group:'leaf',type:'Active',id:'l70108',parent:'g701'},
+  {code:'702',name:'Cost of acquired content',indent:2,group:2,hasChildren:true,id:'g702',parent:'g070'},
+  {code:'702.01',name:'Purchased films and series rights',indent:3,group:'leaf',type:'Active',id:'l70201',parent:'g702'},
+  {code:'702.02',name:'Sports rights and event licences',indent:3,group:'leaf',type:'Active',id:'l70202',parent:'g702'},
+  {code:'071',name:'Commercial expenses (Kommersiya xərcləri)',indent:1,group:1,hasChildren:true,id:'g071',parent:'g007'},
+  {code:'711',name:'Advertising and promotion costs',indent:2,group:2,hasChildren:true,id:'g711',parent:'g071'},
+  {code:'711.01',name:'Marketing and advertising spend',indent:3,group:'leaf',type:'Active',id:'l71101',parent:'g711'},
+  {code:'711.02',name:'Sponsorship and partnership costs',indent:3,group:'leaf',type:'Active',id:'l71102',parent:'g711'},
+  {code:'072',name:'General & administrative overhead (İnzibati xərclər)',indent:1,group:1,hasChildren:true,id:'g072',parent:'g007'},
+  {code:'721',name:'Staff costs — administrative',indent:2,group:2,hasChildren:true,id:'g721',parent:'g072'},
+  {code:'721.01',name:'Salary — administrative staff',indent:3,group:'leaf',type:'Active',id:'l72101',parent:'g721'},
+  {code:'721.02',name:'Employer social contributions — admin',indent:3,group:'leaf',type:'Active',id:'l72102',parent:'g721'},
+  {code:'722',name:'Overhead and facility costs',indent:2,group:2,hasChildren:true,id:'g722',parent:'g072'},
+  {code:'722.01',name:'Utility costs (electricity, water, gas)',indent:3,group:'leaf',type:'Active',id:'l72201',parent:'g722'},
+  {code:'722.02',name:'Security services',indent:3,group:'leaf',type:'Active',id:'l72202',parent:'g722'},
+  {code:'722.03',name:'Lease and rental expenses',indent:3,group:'leaf',type:'Active',id:'l72203',parent:'g722'},
+  {code:'722.04',name:'Depreciation — administrative assets',indent:3,group:'leaf',type:'Active',id:'l72204',parent:'g722'},
+  {code:'073',name:'Other operating expenses (Sair əməliyyat xərcləri)',indent:1,group:1,hasChildren:true,id:'g073',parent:'g007'},
+  {code:'731.01',name:'Losses on disposal of assets',indent:3,group:'leaf',type:'Active',id:'l73101',parent:'g073'},
+  {code:'731.02',name:'Other miscellaneous operating costs',indent:3,group:'leaf',type:'Active',id:'l73102',parent:'g073'},
+  {code:'074',name:'Losses from discontinued operations',indent:1,group:1,hasChildren:false,id:'g074',parent:'g007'},
+  {code:'075',name:'Finance costs (Maliyyə xərcləri)',indent:1,group:1,hasChildren:true,id:'g075',parent:'g007'},
+  {code:'751',name:'Bank charges and finance costs',indent:2,group:2,hasChildren:true,id:'g751',parent:'g075'},
+  {code:'751.01',name:'Bank service charges and commissions',indent:3,group:'leaf',type:'Active',id:'l75101',parent:'g751'},
+  {code:'751.02',name:'Interest expense',indent:3,group:'leaf',type:'Active',id:'l75102',parent:'g751'},
+  {code:'751.03',name:'Foreign exchange losses',indent:3,group:'leaf',type:'Active',id:'l75103',parent:'g751'},
+];
+const coaOpen={};
+COA.forEach(r=>{if(r.hasChildren)coaOpen[r.id]=r.indent<=1;});
+function isVis(id){const row=COA.find(r=>r.id===id);if(!row||!row.parent)return true;return coaOpen[row.parent]&&isVis(row.parent);}
+function isDes(id,anc){const row=COA.find(r=>r.id===id);if(!row||!row.parent)return false;if(row.parent===anc)return true;return isDes(row.parent,anc);}
+function buildCOA(){
+  const tbody=document.getElementById('coa-body');
+  tbody.innerHTML=COA.map(r=>{
+    const isLeaf=r.group==='leaf';
+    const indClass='coa-indent'+r.indent;
+    const grpClass=isLeaf?'leaf':'group'+r.group;
+    const hidden=r.parent&&!isVis(r.id)?'hidden-row':'';
+    const tog=r.hasChildren?`<span class="coa-toggle ${coaOpen[r.id]?'open':''}" id="tog-${r.id}" onclick="togCOA('${r.id}')"><i class="ti ti-chevron-right"></i></span>`:`<span style="display:inline-block;width:18px"></span>`;
+    const tb=r.type?`<span class="coa-type type-${r.type.toLowerCase()}">${r.type}</span>`:'';
+    return `<tr class="coa-row ${grpClass} ${hidden}" id="row-${r.id}">
+      <td style="text-align:center"><span class="coa-code">${r.code}</span></td>
+      <td><div class="${indClass}" style="display:flex;align-items:center;gap:2px">${tog}<span>${r.name}</span></div></td>
+      <td style="text-align:center">${tb}</td>
+      <td style="text-align:center;font-size:10px;color:var(--text3)">${r.code.startsWith('7')?'Expense':''}</td>
+    </tr>`;
+  }).join('');
+}
+function togCOA(id){coaOpen[id]=!coaOpen[id];const tog=document.getElementById('tog-'+id);if(tog)tog.classList.toggle('open',coaOpen[id]);COA.forEach(r=>{if(r.parent===id||isDes(r.id,id)){const row=document.getElementById('row-'+r.id);if(row)row.classList.toggle('hidden-row',!isVis(r.id));}});}
+function expandAll(){Object.keys(coaOpen).forEach(k=>coaOpen[k]=true);buildCOA();}
+function collapseAll(){Object.keys(coaOpen).forEach(k=>coaOpen[k]=false);buildCOA();}
+
+/* INIT */
+renderA1();
+buildCOA();
+</script>
+</body>
+</html>
